@@ -1,0 +1,41 @@
+# Monitored routes and configurable public fare sources for FarePulse.
+# Distance is approximate great-circle km (used for price-per-km efficiency metrics).
+
+defaults:
+  currency: USD
+  horizon_days: 30
+  snapshot_history_days: 14
+  request_delay_seconds: 1.5
+
+airports:
+  DEL: { name: "Indira Gandhi Intl", city: "New Delhi", country: "IN" }
+  BOM: { name: "Chhatrapati Shivaji Maharaj Intl", city: "Mumbai", country: "IN" }
+  BLR: { name: "Kempegowda Intl", city: "Bengaluru", country: "IN" }
+  DXB: { name: "Dubai Intl", city: "Dubai", country: "AE" }
+  SIN: { name: "Changi Airport", city: "Singapore", country: "SG" }
+  LHR: { name: "Heathrow", city: "London", country: "GB" }
+  JFK: { name: "John F. Kennedy Intl", city: "New York", country: "US" }
+  SFO: { name: "San Francisco Intl", city: "San Francisco", country: "US" }
+  ORD: { name: "O'Hare Intl", city: "Chicago", country: "US" }
+  NRT: { name: "Narita Intl", city: "Tokyo", country: "JP" }
+
+routes:
+  - { origin: DEL, destination: BOM, distance_km: 1148, base_economy_usd: 72, region: domestic_in, enabled: true }
+  - { origin: DEL, destination: BLR, distance_km: 1740, base_economy_usd: 94, region: domestic_in, enabled: true }
+  - { origin: BOM, destination: BLR, distance_km: 842, base_economy_usd: 64, region: domestic_in, enabled: true }
+  - { origin: DEL, destination: DXB, distance_km: 2200, base_economy_usd: 185, region: intl_short, enabled: true }
+  - { origin: DEL, destination: SIN, distance_km: 4156, base_economy_usd: 255, region: intl_mid, enabled: true }
+  - { origin: BLR, destination: SIN, distance_km: 3172, base_economy_usd: 215, region: intl_mid, enabled: true }
+  - { origin: DEL, destination: LHR, distance_km: 6720, base_economy_usd: 540, region: intl_long, enabled: true }
+  - { origin: BOM, destination: DXB, distance_km: 1928, base_economy_usd: 162, region: intl_short, enabled: true }
+  - { origin: JFK, destination: LHR, distance_km: 5555, base_economy_usd: 495, region: transatlantic, enabled: true }
+  - { origin: JFK, destination: SFO, distance_km: 4152, base_economy_usd: 235, region: domestic_us, enabled: true }
+  - { origin: SFO, destination: NRT, distance_km: 8228, base_economy_usd: 690, region: transpacific, enabled: true }
+  - { origin: ORD, destination: SFO, distance_km: 2970, base_economy_usd: 178, region: domestic_us, enabled: true }
+
+# Configurable public HTML or JSON-LD fare pages for the Scrapy spider.
+# Only add publicly accessible pages whose robots.txt and terms permit crawling.
+public_scrape_targets:
+  - name: local_sample_public_fares
+    url: "file://{PROJECT_ROOT}/data/public_fares_sample.html"
+    enabled: true

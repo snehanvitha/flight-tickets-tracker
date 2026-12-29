@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "farepulse"
+version = "0.1.0"
+description = "Public flight price comparison engine with polite scraping, DuckDB analytics, route/date comparison, and ML fare timing insights."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "scrapy>=2.11.0",
+    "duckdb>=1.0.0",
+    "streamlit>=1.36.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "plotly>=5.22.0",
+    "scikit-learn>=1.4.0",
+    "pyyaml>=6.0.1",
+    "beautifulsoup4>=4.12.3",
+    "lxml>=5.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+farepulse = "farepulse.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["farepulse*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

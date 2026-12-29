@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+data/*.duckdb
+data/*.duckdb.wal
+data/*.json
+data/*.csv
+data/httpcache/
+.pytest_cache/
+.ruff_cache/
+.env
+.streamlit/credentials.toml
+*.log
+

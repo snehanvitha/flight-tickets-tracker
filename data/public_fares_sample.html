@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sample Public Flight Fares — FarePulse Scraper Fixture</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Flight",
+        "flightNumber": "AI-865",
+        "provider": { "@type": "Airline", "name": "Air India" },
+        "departureAirport": { "@type": "Airport", "iataCode": "DEL" },
+        "arrivalAirport": { "@type": "Airport", "iataCode": "BOM" },
+        "departureTime": "2027-01-12T06:30:00",
+        "arrivalTime": "2027-01-12T08:45:00",
+        "estimatedFlightDuration": "PT2H15M",
+        "cabinClass": "Economy",
+        "stops": 0,
+        "baggageIncluded": true,
+        "refundable": false,
+        "offers": {
+          "@type": "Offer",
+          "price": "5950",
+          "priceCurrency": "INR",
+          "inventoryLevel": 6,
+          "url": "https://example.com/flights/AI-865"
+        }
+      },
+      {
+        "@type": "Flight",
+        "flightNumber": "SQ-403",
+        "provider": { "@type": "Airline", "name": "Singapore Airlines" },
+        "departureAirport": { "@type": "Airport", "iataCode": "DEL" },
+        "arrivalAirport": { "@type": "Airport", "iataCode": "SIN" },
+        "departureTime": "2027-01-18T21:55:00",
+        "arrivalTime": "2027-01-19T06:10:00",
+        "estimatedFlightDuration": "PT5H45M",
+        "cabinClass": "Economy",
+        "stops": 0,
+        "baggageIncluded": true,
+        "refundable": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "312",
+          "priceCurrency": "SGD",
+          "inventoryLevel": 9,
+          "url": "https://example.com/flights/SQ-403"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <h1>Public Route Fare Bulletin</h1>
+  <p>Fixture demonstrating dual parsing of Schema.org JSON-LD + semantic HTML tables.</p>
+  <table data-flight-table="true">
+    <thead>
+      <tr>
+        <th>Route</th>
+        <th>Date</th>
+        <th>Dep_Time</th>
+        <th>Arr_Time</th>
+        <th>Airline</th>
+        <th>Flight</th>
+        <th>Cabin</th>
+        <th>Stops</th>
+        <th>Duration</th>
+        <th>Price</th>
+        <th>Baggage</th>
+        <th>Refundable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>DEL-BOM</td>
+        <td>2027-01-12</td>
+        <td>09:15</td>
+        <td>11:25</td>
+        <td>IndiGo</td>
+        <td>6E-2041</td>
+        <td>Economy</td>
+        <td>Nonstop</td>
+        <td>2h 10m</td>
+        <td>₹5,420</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>JFK-LHR</td>
+        <td>2027-01-16</td>
+        <td>18:45</td>
+        <td>06:55</td>
+        <td>British Airways</td>
+        <td>BA-112</td>
+        <td>Economy</td>
+        <td>Nonstop</td>
+        <td>7h 10m</td>
+        <td>$468</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>BOM-DXB</td>
+        <td>2027-01-14</td>
+        <td>04:10</td>
+        <td>05:55</td>
+        <td>Emirates</td>
+        <td>EK-501</td>
+        <td>Economy</td>
+        <td>Nonstop</td>
+        <td>3h 15m</td>
+        <td>$174</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>DEL-LHR</td>
+        <td>2027-01-20</td>
+        <td>02:15</td>
+        <td>07:10</td>
+        <td>Virgin Atlantic</td>
+        <td>VS-301</td>
+        <td>Economy</td>
+        <td>1 stop</td>
+        <td>11h 55m</td>
+        <td>£405</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
